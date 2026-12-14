@@ -6,7 +6,7 @@ import { run, field, pwField, check } from './ui.js';
 import { cardHtml, countUp } from './card.js';
 import { downloadCard } from './export.js';
 import { cropAvatar } from './cropper.js';
-import { histRow } from './history.js';
+import { histRow, playTimeHtml } from './history.js';
 
 export function logout() { clearSession(); authView(false); }
 const normName = s => String(s || '').trim().replace(/\s+/g, ' '); // gọn khoảng trắng thừa trong tên
@@ -106,7 +106,9 @@ export function editor() {
 
   app.querySelectorAll('input[name=pf]').forEach(r => r.onchange = () => { draft.namePrefix = r.value; redraw(); });
   const chkDn = check('dn', v => normName(v) ? '' : 'Vui lòng nhập tên hiển thị trên thẻ');
-  $('#dn').addEventListener('input', e => { draft.displayName = e.target.value; redraw(); }); // thẻ đổi tên theo từng chữ gõ
+  $('#dn').addEventListener('input', e => { draft.displayName = e.target.value; paint(); }); // thẻ đổi tên theo từng chữ gõ, CHƯA hỏi lưu
+  $('#dn').addEventListener('change', e => { if (normName(e.target.value)) redraw(); }); // rời khỏi ô nhập (hoặc Enter) mới hiện ghi chú hỏi lưu
+  $('#dn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); } }); // Enter = nhập xong -> kích hoạt 'change' ở trên
   const pick = (sel, attr, key, conv) => app.querySelectorAll(sel).forEach(b => b.onclick = () => {
     draft[key] = conv(b.dataset[attr]); redraw();
     app.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -138,8 +140,8 @@ export function editor() {
     dlg.innerHTML = frame('<p>Đang tải…</p>'); dlg.showModal();
     let body;
     try {
-      const { items } = await api('getHistory');
-      body = items.length ? `<ul class="hist">${items.map(histRow).join('')}</ul>` : '<p>Chưa có giao dịch nào.</p>';
+      const { items, accumulatedPlayMinutes } = await api('getHistory');
+      body = playTimeHtml(accumulatedPlayMinutes) + (items.length ? `<ul class="hist">${items.map(histRow).join('')}</ul>` : '<p>Chưa có giao dịch nào.</p>');
     } catch (e) { body = `<p class="msg">${esc(e.message)}</p>`; }
     dlg.innerHTML = frame(body);
   };
@@ -160,13 +162,17 @@ export function editor() {
     if (np) p.newPassword = np;
     if (needCp()) { p.currentPassword = $('#cp').value; if (!p.currentPassword) throw Error('Nhập mật khẩu hiện tại để xác nhận thay đổi'); }
     const d = await api('updateProfile', p); // tại đây API mới kiểm tra trùng SĐT/tên đăng nhập
+    // Máy chủ trả về tên khác với tên vừa gửi => chưa ghi được vào DB (vd. Cloud Function chưa deploy bản mới): báo rõ thay vì im lặng
+    const nameErr = p.displayName !== undefined && d.user.displayName !== p.displayName
+      ? 'Máy chủ chưa lưu được tên mới trên thẻ (có thể phần máy chủ chưa được cập nhật). Bạn thử lại sau nhé.' : '';
     let upErr = '';
     if (newAvatar) { try { const a = await api('uploadAvatar', { image: newAvatar }); d.user.avatar_url = a.avatar_url; newAvatar = null; } catch (e) { upErr = e.message; } }
     setSession(d); editor();
     const m = $('#msg');
-    if (upErr) { m.className = 'msg'; m.textContent = 'Đã lưu các thay đổi khác, nhưng chưa lưu được ảnh thẻ (' + upErr + '). Bạn thử chọn ảnh và lưu lại nhé.'; }
+    const bad = nameErr || (upErr ? 'Đã lưu các thay đổi khác, nhưng chưa lưu được ảnh thẻ (' + upErr + '). Bạn thử chọn ảnh và lưu lại nhé.' : '');
+    if (bad) { m.className = 'msg'; m.textContent = bad; }
     else { m.className = 'msg ok'; m.textContent = 'Đã lưu thay đổi'; fade(m, clearMsg(m)); }
-    if (quick) { const h = $('#saveHint'); h.hidden = false; h.classList.add('done'); h.textContent = (upErr ? '⚠ ' : '✓ ') + m.textContent; if (!upErr) fade(h, () => { h.hidden = true; }); } // báo kết quả ngay tại ghi chú, vài giây sau tự ẩn
+    if (quick) { const h = $('#saveHint'); h.hidden = false; h.classList.add('done'); h.textContent = (bad ? '⚠ ' : '✓ ') + m.textContent; if (!bad) fade(h, () => { h.hidden = true; }); } // báo kết quả ngay tại ghi chú, vài giây sau tự ẩn
   }, quick ? '#hintMsg' : '#msg');
   $('#save').onclick = e => doSave(e.currentTarget);
   hint.onclick = e => { const b = e.target.closest('#saveQuick'); if (b) doSave(b, true); };

@@ -95,6 +95,8 @@ dialog[open]{animation:sheet .35s cubic-bezier(.2,.9,.3,1)}
 dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 dialog h2{flex:none;margin:0;padding:22px 22px 4px;font-family:'Playfair Display',Georgia,serif;font-size:1.5rem;color:var(--gold-ink2)}
 .hist{list-style:none;margin:14px 0 0;padding:0}
+.play-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--sel-bg);border:1px solid var(--focus-border)}
+.play-total span{font-size:.84rem;color:var(--mut)}.play-total strong{color:var(--gold-ink2);white-space:nowrap}
 .hist li{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);animation:up .45s both}
 .hist li:nth-child(2){animation-delay:.05s}.hist li:nth-child(3){animation-delay:.1s}.hist li:nth-child(4){animation-delay:.15s}
 .hist li:nth-child(5){animation-delay:.2s}.hist li:nth-child(6){animation-delay:.25s}.hist li:nth-child(n+7){animation-delay:.3s}
