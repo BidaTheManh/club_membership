@@ -20,7 +20,8 @@
 .glare{inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.3),transparent 55%)}
 .hot .glare{opacity:1}
 .club{left:6.4cqw;top:6cqw;width:74cqw;height:5cqw;line-height:5cqw;font-family:var(--hf);font-size:3.8cqw;font-weight:700;letter-spacing:.2cqw;text-transform:uppercase;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand{left:6.4cqw;top:11.8cqw;height:3.2cqw;line-height:3.2cqw;font-size:2.2cqw;font-weight:600;letter-spacing:.4cqw;text-transform:uppercase;color:var(--fg);opacity:.88;white-space:nowrap}
+.hd{left:6.4cqw;top:11.8cqw;height:3.4cqw;display:flex;align-items:center;gap:2.2cqw;white-space:nowrap} /* hàng "THẺ THÀNH VIÊN" + huy hiệu hạng nằm cùng một dòng */
+.brand{height:3.2cqw;line-height:3.2cqw;font-size:2.2cqw;font-weight:600;letter-spacing:.4cqw;text-transform:uppercase;color:var(--fg);opacity:.88;white-space:nowrap}
 .chip{right:6.4cqw;top:5cqw;width:10cqw;height:7.6cqw;border-radius:1.6cqw;box-shadow:0 2px 8px rgba(0,0,0,.35);
   background:linear-gradient(90deg,transparent 32%,rgba(0,0,0,.25) 32% 34%,transparent 34% 66%,rgba(0,0,0,.25) 66% 68%,transparent 68%),
   linear-gradient(0deg,transparent 46%,rgba(0,0,0,.25) 46% 54%,transparent 54%),linear-gradient(135deg,#f6e3a1,#c9a24a 50%,#f1d98f)}
@@ -46,7 +47,7 @@
 .pts{left:6.4cqw;bottom:6.4cqw;right:25cqw;min-width:0}
 .pts small{display:block;font-size:calc(var(--m)*2.4cqw);line-height:1.6;font-weight:600;letter-spacing:.35cqw;text-transform:uppercase;opacity:.88}
 .pts span{display:block;font-size:calc(var(--m)*6cqw*var(--k,1));font-weight:700;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
-/* Huy hiệu hạng thành viên (Bạc / Vàng / Kim cương): nằm ngay dưới chip, căn lề phải; màu nền + chữ đặt inline theo hạng (js/constants.js) */
-.tier{right:6.4cqw;top:13.4cqw;height:3.4cqw;padding:0 1.6cqw;border-radius:1.7cqw;line-height:3.4cqw;font-size:2cqw;font-weight:700;letter-spacing:.3cqw;text-transform:uppercase;white-space:nowrap;box-shadow:0 .2cqw .8cqw rgba(0,0,0,.35),0 0 0 .12cqw rgba(255,255,255,.45) inset}
+/* Huy hiệu hạng thành viên (Bạc / Vàng / Kim cương): nằm ngay sau chữ "Thẻ thành viên" trong .hd; màu nền + chữ đặt inline theo hạng (js/constants.js) */
+.tier{flex:none;height:3.4cqw;padding:0 1.6cqw;border-radius:1.7cqw;line-height:3.4cqw;font-size:2cqw;font-weight:700;letter-spacing:.3cqw;text-transform:uppercase;white-space:nowrap;box-shadow:0 .2cqw .8cqw rgba(0,0,0,.35),0 0 0 .12cqw rgba(255,255,255,.45) inset}
 .qr{right:6.4cqw;bottom:6.4cqw;width:16cqw;height:16cqw;padding:1.3cqw;background:#fff;border-radius:2cqw;box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
 .qr svg{display:block;width:100%;height:100%}.qr path{fill:#000}
