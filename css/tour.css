@@ -1,0 +1,13 @@
+/* ===== Hướng dẫn từng bước cho người dùng mới (js/tour.js) =====
+   Lớp phủ tối + khung sáng khoanh phần đang được giải thích + khung chú thích có nút Tiếp / Bỏ qua. */
+.tour{position:fixed;inset:0;z-index:1000}
+.tour-hole{position:fixed;border-radius:18px;pointer-events:none;box-shadow:0 0 0 100vmax rgba(4,4,10,.7),0 0 0 3px var(--focus-border)}
+.tour-pop{position:fixed;width:min(320px,calc(100vw - 24px));padding:16px 16px 14px;border-radius:20px;border:1px solid var(--line);
+  background:var(--dialog-bg);color:var(--ink);box-shadow:var(--dialog-shadow);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.tour-step{margin:0;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-ink);font-weight:700}
+.tour-pop h3{margin:6px 0 0;font-size:1.05rem;color:var(--gold-ink2)}
+.tour-d{margin:8px 0 0;font-size:.9rem;line-height:1.5}
+.tour-btns{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+.tour-btns .link{padding:6px 4px;color:var(--mut)}
+.tour-btns .btn.sm{padding:10px 22px}
+.tour-link{margin-top:14px}

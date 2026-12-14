@@ -77,12 +77,11 @@ details[open]>summary::before{transform:rotate(90deg)}
 .save-hint .btn.sm{padding:9px 16px;font-size:.88rem;white-space:nowrap}
 .save-hint b{color:var(--gold-ink2)}
 
-/* Khi mục "Chỉnh sửa và thiết kế thẻ" đang mở: ghim thẻ xem trước (và ghi chú lưu) ở đầu màn hình, thẻ thu nhỏ lại để còn chỗ xem các lựa chọn bên dưới.
+/* Khi mục "Chỉnh sửa và thiết kế thẻ" đang mở: ghim thẻ xem trước (và ghi chú lưu) ở đầu màn hình. Thẻ GIỮ NGUYÊN kích thước (khung ảnh thẻ không bị co lại).
    Phần phía trên thẻ (tiêu đề, nút đổi giao diện Sáng/Tối) không ghim, cuộn đi bình thường. */
 main:has(#design[open]) .pin{position:sticky;top:0;z-index:20;margin:0 -18px;padding:8px 18px 12px;
   background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 14px 18px -16px rgba(0,0,0,.65)}
-main:has(#design[open]) .pin .stage{width:min(100%,290px);margin:0 auto}
 
 /* ---------- Lịch sử điểm ---------- */
 dialog{width:min(440px,92vw);max-height:82vh;max-height:82dvh;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:26px;color:var(--ink);

@@ -7,9 +7,9 @@ const VERSION = 'v2';
 const CACHE = 'ttv-' + VERSION;
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest',
-  'css/base.css', 'css/card.css', 'css/components.css', 'css/theme-dark.css', 'css/theme-light.css', 'css/theme-toggle.css',
+  'css/base.css', 'css/card.css', 'css/components.css', 'css/theme-dark.css', 'css/theme-light.css', 'css/theme-toggle.css', 'css/tour.css',
   'js/api.js', 'js/avatar.js', 'js/card.js', 'js/constants.js', 'js/cropper.js', 'js/export.js', 'js/history.js',
-  'js/main.js', 'js/theme.js', 'js/ui.js', 'js/utils.js', 'js/views.js',
+  'js/main.js', 'js/theme.js', 'js/tour.js', 'js/ui.js', 'js/utils.js', 'js/views.js',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 const EXTERNAL = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com)$/;

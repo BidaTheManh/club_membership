@@ -7,6 +7,7 @@
      components.css    form, nút, khối chỉnh sửa, hộp thoại lịch sử
      card.css          thẻ thành viên
      theme-toggle.css  nút chọn Sáng/Tối + chú thích cho người mới
+     tour.css          hướng dẫn từng bước sau khi tạo tài khoản
    Muốn thêm một giao diện mới: tạo css/theme-xxx.css với :root[data-theme="xxx"]{...cùng tên biến...} rồi thêm vào dòng @import. */
 @import url("css/theme-dark.css");
 @import url("css/theme-light.css");
@@ -14,3 +15,4 @@
 @import url("css/components.css");
 @import url("css/card.css");
 @import url("css/theme-toggle.css");
+@import url("css/tour.css");

@@ -7,12 +7,24 @@ import { cardHtml, countUp } from './card.js';
 import { downloadCard } from './export.js';
 import { cropAvatar } from './cropper.js';
 import { histRow, playTimeHtml } from './history.js';
+import { startTour } from './tour.js';
 
-export function logout() { clearSession(); authView(false); }
+export function logout() { clearSession(); badUser = 0; authView(false); }
 const normName = s => String(s || '').trim().replace(/\s+/g, ' '); // gọn khoảng trắng thừa trong tên
 // Thông báo thành công chỉ hiện vài giây rồi tự ẩn (chỉ ẩn nếu nội dung vẫn như lúc đầu, không đè lên thông báo mới)
 const fade = (el, hide, ms = 1000) => { const t = el.textContent; setTimeout(() => { if (el.isConnected && el.textContent === t) hide(); }, ms); };
 const clearMsg = el => () => { el.textContent = ''; el.className = 'msg'; };
+
+// Đếm số lần liên tiếp nhập sai tên đăng nhập/SĐT (tài khoản không tồn tại); từ lần thứ 3 trở đi thì nhắc người dùng tạo tài khoản trước.
+// Đếm trong bộ nhớ của trang (tải lại trang là đếm lại). Nhận biết lỗi bằng mã NO_USER do máy chủ gửi; so khớp cả nội dung thông báo để vẫn chạy khi Cloud Function chưa deploy bản mới.
+const NO_USER = 'Tên đăng nhập/SĐT không đúng', MAX_BAD_USER = 3;
+let badUser = 0;
+const loginError = e => {
+  if (e.code === 'NO_USER' || e.message === NO_USER) {
+    if (++badUser >= MAX_BAD_USER) return Error('Tên đăng nhập hoặc SĐT chưa được đăng ký. Vui lòng tạo tài khoản trước bằng nút bên dưới.');
+  } else if (!e.network) badUser = 0; // tên đúng (chỉ sai mật khẩu, bị khóa...) thì đếm lại từ đầu
+  return e;
+};
 
 // ---------- Đăng nhập / Tạo tài khoản ----------
 export function authView(reg) {
@@ -35,12 +47,14 @@ export function authView(reg) {
       const loginInput = clean($('#login').value), password = $('#pw').value;
       if (!reg) {
         if (!loginInput || !password) throw Error('Vui lòng nhập SĐT/tên đăng nhập và mật khẩu');
-        setSession(await api('login', { loginInput, password }));
+        try { setSession(await api('login', { loginInput, password })); badUser = 0; }
+        catch (e) { throw loginError(e); }
       } else {
         if (checks.map(f => f()).includes(false)) { $('[aria-invalid=true]')?.focus(); throw Error('Vui lòng sửa các mục báo lỗi'); }
         setSession(await api('register', { loginInput, password, displayName: $('#name').value.trim().replace(/\s+/g, ' '), namePrefix: $('input[name=pf]:checked').value }));
       }
       editor();
+      if (reg) setTimeout(startTour, 700); // tài khoản mới tạo: chờ thẻ hiện xong rồi hướng dẫn từng bước
     });
   };
 }
@@ -60,6 +74,7 @@ export function editor() {
     <button type="button" class="btn" id="dl">⬇ Tải ảnh thẻ</button>
     <button type="button" class="btn ghost" id="hist">Lịch sử điểm</button>
   </div>
+  <p class="switch tour-link"><button type="button" class="link" id="tourBtn">Xem hướng dẫn sử dụng</button></p>
   <details class="fold" id="design"><summary>Chỉnh sửa và thiết kế thẻ</summary>
   <div class="box"><h2>Danh xưng</h2><div class="radios">
     <label><input type="radio" name="pf" value="Mr." ${u.namePrefix !== 'Ms.' ? 'checked' : ''}>Mr.</label>
@@ -75,7 +90,7 @@ export function editor() {
   <div class="box"><h2>Cỡ chữ</h2><div class="opts sizes">${SIZES.map(s =>
     `<button type="button" class="sbtn" data-s="${s.v}" style="font-size:${s.v}px" aria-pressed="${s.v === draft.card_font_size}">${s.l}</button>`).join('')}</div></div>
   </details>
-  <details class="fold"><summary>Tài khoản & bảo mật</summary>
+  <details class="fold" id="account"><summary>Tài khoản & bảo mật</summary>
     ${field('un', 'Tên đăng nhập', '', `value="${esc(u.username)}" autocapitalize="none" placeholder="chưa có"`)}
     ${field('ph', 'Số điện thoại', '', `value="${esc(u.phone)}" inputmode="numeric" maxlength="10" placeholder="chưa có"`)}
     ${pwField('np', 'Mật khẩu mới (bỏ trống nếu không đổi)', 'new-password', '3-10 chữ số')}
@@ -147,6 +162,7 @@ export function editor() {
   };
   $('#dlg').onclick = e => { if (e.target.hasAttribute('data-close') || e.target === $('#dlg')) $('#dlg').close(); };
   $('#out').onclick = logout;
+  $('#tourBtn').onclick = startTour;
   const doSave = (btn, quick) => run(btn, async () => { // quick = bấm nút Lưu trong ghi chú dưới thẻ
     if ([chkDn(), chkUn(), chkPh(), chkNp()].includes(false)) {
       $('[aria-invalid=true]')?.closest('details')?.setAttribute('open', ''); // mở mục đang có lỗi để người dùng thấy

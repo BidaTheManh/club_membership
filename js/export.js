@@ -1,6 +1,6 @@
 // Xuất thẻ thành ảnh PNG: đọc vị trí/kích thước từng phần tử trên thẻ đang hiển thị rồi vẽ lại bằng canvas
 import { $, money } from './utils.js';
-import { FONTS, tplOf, fontPair } from './constants.js';
+import { FONTS, tplOf, tierOf, fontPair } from './constants.js';
 import { qrText, initialOf, clubTitle } from './card.js';
 import { S, api } from './api.js';
 
@@ -103,6 +103,16 @@ async function renderCard(u) {
   c.fillRect(cr.x + cr.w * .32, cr.y, cr.w * .02, cr.h); c.fillRect(cr.x + cr.w * .66, cr.y, cr.w * .02, cr.h);
   c.fillRect(cr.x, cr.y + cr.h * .46, cr.w, cr.h * .08);
   c.restore();
+
+  // huy hiệu hạng thành viên (nếu có)
+  const tg = card.querySelector('.tier'), tr = tierOf(u.loyalty_tier);
+  if (tg && tr) {
+    const r = rel(tg), gg = c.createLinearGradient(r.x, r.y, r.x + r.w, r.y + r.h);
+    gg.addColorStop(0, tr.c[0]); gg.addColorStop(.55, tr.c[1]); gg.addColorStop(1, tr.c[2]);
+    c.save(); rrPath(c, r.x, r.y, r.w, r.h, r.h / 2); c.fillStyle = gg; c.fill();
+    c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = SC * .6; c.stroke(); c.restore();
+    text(tg, tr.l, { center: true });
+  }
 
   // ảnh đại diện
   // (bố cục không có ảnh: không có khung ảnh, thay bằng vạch nhấn)

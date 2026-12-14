@@ -1,6 +1,6 @@
 // Giao diện thẻ thành viên trên web (HTML + QR + hiệu ứng đếm điểm)
 import { esc, money } from './utils.js';
-import { FONTS, tplOf, fontScale, fontPair } from './constants.js';
+import { FONTS, tplOf, tierOf, fontScale, fontPair } from './constants.js';
 import { S } from './api.js';
 
 export const qrText = u => u.phone || u.username;
@@ -18,10 +18,11 @@ export const initialOf = u => (((u.displayName || '?').trim().split(' ').pop() |
 export const clubTitle = c => 'CLB Bi-a ' + String((c && c.name) || '').trim();
 export const cardHtml = (u, enter) => {
   const t = tplOf(u.card_template_id), has = !!u.avatar_url; // có ảnh -> bố cục ảnh to bên trái; chưa có -> bỏ khung ảnh, dàn lại bố cục
-  const font = FONTS.includes(u.card_font) ? u.card_font : FONTS[0], size = +u.card_font_size || 16;
+  const font = FONTS.includes(u.card_font) ? u.card_font : FONTS[0], size = +u.card_font_size || 16, tier = tierOf(u.loyalty_tier); // tier = null (chưa có hạng) -> không hiện huy hiệu
   return `<div class="card ${has ? 'has-av' : 'no-av'}${enter ? ' enter' : ''}" style="--c1:${t.c[0]};--c2:${t.c[1]};--c3:${t.c[2]};--fg:${t.fg};--ac:${t.ac};--nf:'${font}',${fontPair(font).generic};--hf:'${fontPair(font).head}',${fontPair(font).generic};--bf:'${fontPair(font).body}',${fontPair(font).generic};--m:${size / 16};--s:${Math.min(1.7, (size / 16) * fontScale(font))}">
     <i class="orb o1"></i><i class="orb o2"></i><i class="glare"></i>
     ${S.club && S.club.name ? `<span class="club">${esc(clubTitle(S.club))}</span>` : ''}<span class="brand">Thẻ thành viên</span><span class="chip" aria-hidden="true"></span>
+    ${tier ? `<span class="tier" style="background:linear-gradient(135deg,${tier.c[0]},${tier.c[1]} 55%,${tier.c[2]});color:${tier.fg}">${esc(tier.l)}</span>` : ''}
     ${has ? `<div class="av"><img src="${esc(u.avatar_url)}" alt="Ảnh thẻ"></div>` : '<i class="rule"></i>'}
     <div class="who"><small>${esc(u.namePrefix)}</small><strong>${esc(u.displayName)}</strong></div>
     <div class="pts"><small>Điểm tích lũy</small><span data-pts="${+u.points || 0}" style="--k:${ptsK(money(u.points || 0))}">${money(u.points || 0)}</span></div>${qrHtml(qrText(u))}</div>`;

@@ -13,6 +13,14 @@ export const TPLS = [
 ].map(t => ({ ...t, bg: `linear-gradient(135deg,${t.c[0]} 0%,${t.c[1]} 55%,${t.c[2]} 100%)` }));
 export const tplOf = id => TPLS.find(x => x.id === id) || TPLS[0];
 
+// Hạng thành viên (khớp loyalty_tier ở backend): nhãn hiển thị, 3 màu nền huy hiệu, màu chữ. Dùng chung cho thẻ trên web và ảnh tải về
+export const TIER_LABELS = {
+  silver: { l: 'Hạng bạc', c: ['#f6f8fa', '#aab3be', '#e8ecf0'], fg: '#2a323d' },
+  gold: { l: 'Hạng vàng', c: ['#fbe9a6', '#d5a23a', '#f6dd8d'], fg: '#3a2a05' },
+  diamond: { l: 'Hạng kim cương', c: ['#e3fbff', '#7ed6ff', '#c4b8ff'], fg: '#0c2a44' }
+};
+export const tierOf = k => TIER_LABELS[String(k || '').toLowerCase()] || null;
+
 // Chỉ TÊN thành viên dùng font người dùng chọn; các phần còn lại dùng font cố định để phân cấp thông tin
 // (tên CLB: Playfair Display, nhãn + số: Be Vietnam Pro). Mỗi font có độ lớn thị giác khác nhau nên tên được nhân hệ số này
 // (đo từ chiều cao chữ x và độ rộng ký tự thật của từng font, lấy Be Vietnam Pro làm chuẩn 1).
