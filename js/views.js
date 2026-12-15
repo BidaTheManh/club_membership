@@ -1,12 +1,13 @@
 // Hai màn hình chính: đăng nhập/tạo tài khoản và chỉnh sửA thẻ
 import { $, app, esc, clean, vPhone, vUser, vLogin, vPw } from './utils.js';
-import { FONTS, SIZES, TPLS } from './constants.js';
+import { FONTS, SIZES, TPLS, tierOf } from './constants.js';
 import { S, api, setSession, clearSession, loadClub } from './api.js';
 import { run, field, pwField, check } from './ui.js';
 import { cardHtml, countUp } from './card.js';
 import { downloadCard } from './export.js';
 import { cropAvatar } from './cropper.js';
 import { histRow, playTimeHtml } from './history.js';
+import { benefitsHtml } from './benefits.js';
 import { startTour } from './tour.js';
 
 export function logout() { clearSession(); badUser = 0; authView(false); }
@@ -63,6 +64,7 @@ export function authView(reg) {
 export function editor() {
   const u = S.user, draft = { namePrefix: u.namePrefix, displayName: u.displayName, card_template_id: u.card_template_id, card_font: u.card_font, card_font_size: u.card_font_size, avatar_url: u.avatar_url };
   let newAvatar = null;
+  const bt = tierOf(u.loyalty_tier) || tierOf('silver'); // chưa có hạng thì coi là Bạc (giống lúc tích điểm ở quán)
   const view = () => ({ ...u, ...draft, displayName: normName(draft.displayName) || u.displayName }); // ô tên để trống thì thẻ vẫn hiện tên cũ
   app.innerHTML = `<h1>Thẻ của bạn</h1>
   <div class="pin">
@@ -73,6 +75,7 @@ export function editor() {
   <div class="actions">
     <button type="button" class="btn" id="dl">⬇ Tải ảnh thẻ</button>
     <button type="button" class="btn ghost" id="hist">Lịch sử điểm</button>
+    <button type="button" class="btn ghost wide" id="ben">Xem ưu đãi ${bt.l.toLowerCase()}</button>
   </div>
   <p class="switch tour-link"><button type="button" class="link" id="tourBtn">Xem hướng dẫn sử dụng</button></p>
   <details class="fold" id="design"><summary>Chỉnh sửa và thiết kế thẻ</summary>
@@ -160,6 +163,17 @@ export function editor() {
       body = playTimeHtml(accumulatedPlayMinutes) + (items.length ? `<ul class="hist">${items.map(histRow).join('')}</ul>` : '<p>Chưa có giao dịch nào.</p>');
     } catch (e) { body = `<p class="msg">${esc(e.message)}</p>`; }
     dlg.innerHTML = frame(body);
+  };
+  $('#ben').onclick = async () => { // ưu đãi của hạng thẻ: máy chủ đọc basic_config rồi trả phần của đúng hạng này
+    const dlg = $('#dlg'), frame = (t, b) => `<h2>${esc(t)}</h2><div class="dlg-scroll">${b}</div><div class="dlg-foot"><button type="button" class="btn" data-close>Đóng</button></div>`;
+    let title = 'Ưu đãi ' + bt.l.toLowerCase(), body;
+    dlg.innerHTML = frame(title, '<p>Đang tải…</p>'); dlg.showModal();
+    try {
+      const d = await api('getTierBenefits');
+      title = 'Ưu đãi ' + (tierOf(d.tier) || bt).l.toLowerCase();
+      body = benefitsHtml(d);
+    } catch (e) { body = `<p class="msg">${esc(e.message)}</p>`; }
+    dlg.innerHTML = frame(title, body);
   };
   $('#dlg').onclick = e => { if (e.target.hasAttribute('data-close') || e.target === $('#dlg')) $('#dlg').close(); };
   $('#out').onclick = logout;

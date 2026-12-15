@@ -38,7 +38,7 @@ button:focus-visible,summary:focus-visible,.radios label:has(input:focus-visible
 .btn.ghost:hover{border-color:var(--focus-border);box-shadow:var(--panel-shadow)}
 .btn.ghost::after{background:linear-gradient(105deg,transparent 35%,var(--ghost-sheen) 50%,transparent 65%)}
 .btn.sm{display:inline-flex;width:auto;margin:0;padding:11px 16px}
-.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.actions .btn{margin:0;padding:13px 10px;font-size:.92rem}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}.actions .btn{margin:0;padding:13px 10px;font-size:.92rem}.actions .wide{grid-column:1/-1}
 .switch{text-align:center;margin-top:22px;font-size:.95rem;color:var(--mut)}
 .link{background:none;border:0;padding:0 0 0 4px;font:inherit;font-weight:700;color:var(--gold-ink);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .msg{min-height:1.3em;margin:14px 0 0;color:var(--err);font-size:.9rem;text-align:center}.msg.ok{color:var(--ok)}
@@ -101,6 +101,18 @@ dialog h2{flex:none;margin:0;padding:22px 22px 4px;font-family:'Playfair Display
 .hist li:nth-child(5){animation-delay:.2s}.hist li:nth-child(6){animation-delay:.25s}.hist li:nth-child(n+7){animation-delay:.3s}
 .hist small{display:block;color:var(--mut);font-size:.8rem;margin-top:2px}
 .amt{text-align:right;font-weight:700;white-space:nowrap}.amt.pos{color:var(--ok)}.amt.neg{color:var(--neg)}
+
+/* ---------- Ưu đãi theo hạng thẻ ---------- */
+.ben{padding-bottom:6px}
+.ben-h{margin:18px 0 0;font-size:1rem;font-weight:700;color:var(--gold-ink2)}
+.ben-frame{list-style:none;margin:8px 0 0;padding:2px 14px;border:1px solid var(--line);border-radius:14px;background:var(--chip)}
+.ben-frame li{padding:11px 0;font-size:1rem;line-height:1.45}
+.ben-frame li+li{border-top:1px solid var(--line)}
+.ben-pct{color:var(--gold-ink2)}.ben-left{color:var(--neg)}
+.ben-note{margin:16px 0 0;font-size:.84rem;color:var(--mut)}
+.ben-slots{margin:14px 0 4px;font-size:.9rem;color:var(--mut)}
+.ben-slots div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ben-chip{padding:6px 12px;border-radius:99px;border:1px solid var(--focus-border);background:var(--sel-bg);color:var(--sel-ink);font-weight:700;font-size:.95rem}
 
 /* ---------- Hộp căn chỉnh ảnh thẻ ---------- */
 .crop-tip{margin:12px 0 0;font-size:.86rem;line-height:1.5;color:var(--mut)}.crop-tip b{color:var(--gold-ink2)}

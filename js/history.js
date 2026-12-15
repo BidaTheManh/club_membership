@@ -7,7 +7,7 @@ export const playTimeHtml = m => {
   if (m == null) return '';
   const t = Math.max(0, Math.round(+m || 0)), h = Math.floor(t / 60), r = t % 60;
   const txt = h ? h + ' giờ' + (r ? ' ' + r + ' phút' : '') : r + ' phút';
-  return `<div class="play-total"><span>Giờ chơi tích lũy</span><strong>${txt}</strong></div>`;
+  return `<div class="play-total"><span>Tổng số giờ chơi</span><strong>${txt}</strong></div>`;
 };
 const histInfo = h => {
   const t = h.tableAmountOriginal;
