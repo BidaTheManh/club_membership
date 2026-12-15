@@ -66,7 +66,8 @@ export function editor() {
   let newAvatar = null;
   const bt = tierOf(u.loyalty_tier) || tierOf('silver'); // chưa có hạng thì coi là Bạc (giống lúc tích điểm ở quán)
   const view = () => ({ ...u, ...draft, displayName: normName(draft.displayName) || u.displayName }); // ô tên để trống thì thẻ vẫn hiện tên cũ
-  app.innerHTML = `<h1>Thẻ của bạn</h1>
+  app.innerHTML = `<div class="helpbar"><button type="button" class="help" id="tourBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9.2a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 3.9"/><path d="M12 17.4h.01"/></svg>Hướng dẫn</button></div>
+  <h1>Thẻ của bạn</h1>
   <div class="pin">
     <div id="preview" class="stage"><div id="tilt" class="tilt">${cardHtml(view(), true)}</div></div>
     <div class="save-hint" id="saveHint" role="status" hidden><span><b>Ưng ý với thiết kế này?</b> Lưu lại nhé.</span>
@@ -77,7 +78,6 @@ export function editor() {
     <button type="button" class="btn ghost" id="hist">Lịch sử điểm</button>
     <button type="button" class="btn ghost wide" id="ben">Xem ưu đãi ${bt.l.toLowerCase()}</button>
   </div>
-  <p class="switch tour-link"><button type="button" class="link" id="tourBtn">Xem hướng dẫn sử dụng</button></p>
   <details class="fold" id="design"><summary>Chỉnh sửa và thiết kế thẻ</summary>
   <div class="box"><h2>Danh xưng</h2><div class="radios">
     <label><input type="radio" name="pf" value="Mr." ${u.namePrefix !== 'Ms.' ? 'checked' : ''}>Mr.</label>

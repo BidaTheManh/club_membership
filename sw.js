@@ -3,7 +3,7 @@
    - Font + thư viện QR (domain ngoài): lưu lại để lần sau mở nhanh và dùng được khi offline.
    - Các lệnh gọi máy chủ (POST tới GAS) không bao giờ được lưu.
    Khi sửa cấu trúc file, đổi VERSION để máy người dùng dọn bản cũ. */
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = 'ttv-' + VERSION;
 const SHELL = [
   './', 'index.html', 'style.css', 'app.js', 'config.js', 'manifest.webmanifest',

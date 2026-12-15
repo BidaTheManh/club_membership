@@ -10,4 +10,9 @@
 .tour-btns{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
 .tour-btns .link{padding:6px 4px;color:var(--mut)}
 .tour-btns .btn.sm{padding:10px 22px}
-.tour-link{margin-top:14px}
+/* Nút "Hướng dẫn" ở đầu trang (mở lại tour bất cứ lúc nào) */
+.helpbar{display:flex;justify-content:flex-end;margin:0 0 4px}
+.help{display:inline-flex;align-items:center;gap:7px;padding:8px 15px 8px 11px;border:1px solid var(--line);border-radius:99px;background:var(--glass);color:var(--gold-ink2);
+  font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .15s,border-color .2s,box-shadow .2s}
+.help svg{width:18px;height:18px;flex:none}
+.help:hover{transform:translateY(-1px);border-color:var(--focus-border);box-shadow:var(--panel-shadow)}
