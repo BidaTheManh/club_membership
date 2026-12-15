@@ -17,6 +17,9 @@ jobs:
         env:
           GAS_URL: ${{ secrets.GAS_URL }}
         run: sed -i "s#GAS_URL_PLACEHOLDER#${GAS_URL}#" config.js
+      - name: Tự host font (không phụ thuộc Google Fonts trong Zalo/app)
+        continue-on-error: true # lỗi thì vẫn deploy, web tự quay về dùng Google Fonts
+        run: node tools/fetch-fonts.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .

@@ -3,6 +3,11 @@
   font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);
   background:radial-gradient(70% 45% at 50% 0%,var(--root-glow),transparent 70%) fixed,var(--bg);
 }
+/* Thẻ không dùng cqw nữa (WebView/trình duyệt trong app như Zalo có thể chưa hỗ trợ): kích thước thẻ tính từ hai biến --u, --f.
+   js/unit.js đo bề rộng thẻ thật rồi ghi đè hai biến này; giá trị dưới đây chỉ là ước lượng (thẻ rộng = min(màn hình, 460px) - 36px lề) cho lúc JS chưa chạy. */
+:root{--u:calc((min(100vw,460px) - 36px)/100);--f:var(--u)}
+/* Không để trình duyệt/app tự phóng chữ theo cài đặt cỡ chữ (Android WebView, iOS), nếu không chữ trên thẻ to hơn thiết kế và bố cục vỡ */
+html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}

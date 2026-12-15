@@ -3,6 +3,7 @@ import { $, money } from './utils.js';
 import { FONTS, tplOf, tierOf, fontPair } from './constants.js';
 import { qrText, initialOf, clubTitle } from './card.js';
 import { S, api } from './api.js';
+import { metrics } from './unit.js';
 
 const hexA = (h, a) => { const n = parseInt(h.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
 function rrPath(c, x, y, w, h, r) {
@@ -54,10 +55,10 @@ async function renderCard(u) {
 
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const c = cv.getContext('2d'), native = 'letterSpacing' in c;
-  const px = v => (parseFloat(v) || 0) * SC;
+  const px = v => (parseFloat(v) || 0) * SC, HZ = metrics.hz; // HZ: phần phóng chữ mà getComputedStyle không tính (thường = 1), xem js/unit.js
   const rel = el => { let x = 0, y = 0, e = el; while (e && e !== card) { x += e.offsetLeft; y += e.offsetTop; e = e.offsetParent; } return { x: x * SC, y: y * SC, w: el.offsetWidth * SC, h: el.offsetHeight * SC }; };
   const text = (el, str, o = {}) => {
-    const s = getComputedStyle(el), r = rel(el), size = px(s.fontSize), ls = px(s.letterSpacing);
+    const s = getComputedStyle(el), r = rel(el), size = px(s.fontSize) * HZ, ls = px(s.letterSpacing);
     if (s.textTransform === 'uppercase') str = str.toUpperCase();
     c.save(); c.globalAlpha = +s.opacity; c.fillStyle = s.color; c.font = `${s.fontWeight} ${size}px ${s.fontFamily}`; // đúng font của từng vùng chữ
     c.textBaseline = 'middle'; c.textAlign = o.center ? 'center' : 'left';
@@ -66,7 +67,7 @@ async function renderCard(u) {
     const draw = (line, y) => {
       if (ls && !native) { let cx = x; for (const ch of line) { c.fillText(ch, cx, y); cx += c.measureText(ch).width + ls; } } else c.fillText(line, x, y);
     };
-    if (o.wrap) { const lh = px(s.lineHeight) || size * 1.2; wrapLines(c, str, r.w, o.wrap).forEach((ln, i) => draw(ln, r.y + lh * (i + .5))); }
+    if (o.wrap) { const lh = px(s.lineHeight) * HZ || size * 1.2; wrapLines(c, str, r.w, o.wrap).forEach((ln, i) => draw(ln, r.y + lh * (i + .5))); }
     else draw(o.fit ? fitText(c, str, r.w) : str, r.y + r.h / 2);
     c.restore();
   };

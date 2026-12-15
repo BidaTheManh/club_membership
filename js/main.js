@@ -2,9 +2,11 @@
 import { S, api, setSession, clearSession, loadClub } from './api.js';
 import { authView, editor } from './views.js';
 import { initTheme } from './theme.js';
+import { initUnit } from './unit.js';
 import { $, app } from './utils.js';
 
 initTheme(); // nút chọn giao diện Sáng/Tối
+initUnit();  // đơn vị kích thước của thẻ (--u, --f), không phụ thuộc cqw
 
 // Mất mạng khi mở app (hay gặp với PWA): giữ nguyên phiên đăng nhập, cho thử lại thay vì đăng xuất
 function offlineView() {
