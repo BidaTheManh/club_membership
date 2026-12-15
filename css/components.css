@@ -110,3 +110,5 @@ dialog h2{flex:none;margin:0;padding:22px 22px 4px;font-family:'Playfair Display
 .crop-zoom{display:flex;align-items:center;gap:12px;margin:16px 0 18px;font-size:.8rem;color:var(--mut)}
 .crop-zoom .zoom[type=range]{flex:1;width:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;accent-color:var(--focus-border)}
 .crop-foot{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+/* Ảnh thẻ hiện trong hộp thoại (trình duyệt trong app như Zalo không cho tải file): cho phép nhấn giữ để lưu ảnh */
+.card-img{display:block;width:100%;height:auto;margin:14px 0 4px;border-radius:14px;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}

@@ -138,9 +138,10 @@ export function editor() {
 
   // Tải ảnh thẻ đúng như đang xem trên màn hình (kể cả phần chưa lưu)
   $('#dl').onclick = e => run(e.currentTarget, async () => {
-    const noAvatar = await downloadCard(view());
+    const { avatarFailed: noAvatar, mode } = await downloadCard(view());
     const m = $('#msg'); m.className = 'msg ok';
-    m.textContent = noAvatar ? 'Đã tải thẻ (chưa kèm ảnh đại diện do máy chủ ảnh chưa cho phép)' : 'Đã tải ảnh thẻ về máy';
+    m.textContent = mode === 'preview' ? 'Nhấn giữ vào ảnh thẻ rồi chọn Lưu ảnh để lưu về máy'
+      : noAvatar ? 'Đã tải thẻ (chưa kèm ảnh đại diện do máy chủ ảnh chưa cho phép)' : 'Đã tải ảnh thẻ về máy';
     fade(m, clearMsg(m), 3000);
   });
 

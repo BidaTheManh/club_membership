@@ -68,7 +68,7 @@ async function renderCard(u) {
       if (ls && !native) { let cx = x; for (const ch of line) { c.fillText(ch, cx, y); cx += c.measureText(ch).width + ls; } } else c.fillText(line, x, y);
     };
     if (o.wrap) { const lh = px(s.lineHeight) * HZ || size * 1.2; wrapLines(c, str, r.w, o.wrap).forEach((ln, i) => draw(ln, r.y + lh * (i + .5))); }
-    else draw(o.fit ? fitText(c, str, r.w) : str, r.y + r.h / 2);
+    else draw(o.fit ? fitText(c, str, r.w) : str, r.y + r.h / 2 + (o.dy || 0));
     c.restore();
   };
 
@@ -112,7 +112,7 @@ async function renderCard(u) {
     gg.addColorStop(0, tr.c[0]); gg.addColorStop(.55, tr.c[1]); gg.addColorStop(1, tr.c[2]);
     c.save(); rrPath(c, r.x, r.y, r.w, r.h, r.h / 2); c.fillStyle = gg; c.fill();
     c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = SC * .6; c.stroke(); c.restore();
-    text(tg, tr.l, { center: true });
+    text(tg, tr.l, { center: true, dy: -px(getComputedStyle(tg).paddingBottom) / 2 }); // chữ nằm trong phần trên (trừ padding đáy) như trên màn hình
   }
 
   // ảnh đại diện
@@ -175,12 +175,28 @@ async function renderCard(u) {
   return { canvas: cv, avatarFailed };
 }
 const slug = s => String(s || 'the').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'the';
+// Trình duyệt TRONG app (Zalo, Facebook, Messenger, Instagram, TikTok...) và Android WebView thường bỏ qua lệnh tải file (<a download>) nhưng vẫn không báo lỗi
+// => không thể biết đã lưu hay chưa. Ở đó hiện ảnh ngay trong hộp thoại để người dùng nhấn giữ và lưu ảnh (cách chạy được trên mọi trình duyệt).
+const IN_APP = /Zalo|FBAN|FBAV|FB_IAB|Instagram|Line\/|Messenger|MicroMessenger|TikTok|Snapchat|; wv\)/i;
+function previewImage(src) {
+  const d = document.createElement('dialog');
+  d.innerHTML = `<h2>Ảnh thẻ của bạn</h2><div class="dlg-scroll">
+    <p class="crop-tip"><b>Nhấn giữ vào ảnh</b> rồi chọn <b>Lưu ảnh</b> (hoặc <b>Tải ảnh xuống</b>) để lưu về máy. Hoặc mở trang này bằng Chrome/Safari (menu ⋮ → Mở bằng trình duyệt) rồi bấm Tải ảnh thẻ.</p>
+    <img class="card-img" alt="Ảnh thẻ thành viên" src="${src}"></div>
+    <div class="dlg-foot"><button type="button" class="btn" data-close>Đóng</button></div>`;
+  d.onclick = e => { if (e.target.hasAttribute('data-close') || e.target === d) d.close(); };
+  d.addEventListener('close', () => d.remove());
+  document.body.appendChild(d);
+  if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+}
+// Trả về { avatarFailed, mode }: mode = 'download' (đã gửi lệnh tải) hoặc 'preview' (hiện ảnh để người dùng tự lưu)
 export async function downloadCard(u) {
   const { canvas, avatarFailed } = await renderCard(u);
+  if (IN_APP.test(navigator.userAgent)) { previewImage(canvas.toDataURL('image/png')); return { avatarFailed, mode: 'preview' }; }
   const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
   if (!blob) throw Error('Không tạo được ảnh thẻ, vui lòng thử lại');
   const url = URL.createObjectURL(blob), a = document.createElement('a');
   a.href = url; a.download = 'the-thanh-vien-' + slug(u.displayName) + '.png';
   document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
-  return avatarFailed;
+  return { avatarFailed, mode: 'download' };
 }
