@@ -24,7 +24,7 @@
 .glare{inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--mx,30%) var(--my,0%),rgba(255,255,255,.3),transparent 55%)}
 .hot .glare{opacity:1}
 .club{left:calc(var(--u)*6.4);top:calc(var(--u)*6);width:calc(var(--u)*74);height:calc(var(--u)*5);line-height:calc(var(--u)*5);font-family:var(--hf);font-size:calc(var(--f)*3.8);font-weight:700;letter-spacing:calc(var(--u)*.2);text-transform:uppercase;color:var(--ac);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hd{left:calc(var(--u)*6.4);top:calc(var(--u)*11.3);height:calc(var(--u)*4.4);display:flex;align-items:center;gap:calc(var(--u)*2.2);white-space:nowrap} /* hàng "THẺ THÀNH VIÊN" + huy hiệu hạng nằm cùng một dòng */
+.hd{left:calc(var(--u)*6.4);top:calc(var(--u)*11.5);height:calc(var(--u)*4);display:flex;align-items:center;gap:calc(var(--u)*2.2);white-space:nowrap} /* hàng "THẺ THÀNH VIÊN" + huy hiệu hạng nằm cùng một dòng */
 .brand{height:calc(var(--u)*3.2);line-height:calc(var(--u)*3.2);font-size:calc(var(--f)*2.2);font-weight:600;letter-spacing:calc(var(--u)*.4);text-transform:uppercase;color:var(--fg);opacity:.88;white-space:nowrap}
 .chip{right:calc(var(--u)*6.4);top:calc(var(--u)*5);width:calc(var(--u)*10);height:calc(var(--u)*7.6);border-radius:calc(var(--u)*1.6);box-shadow:0 2px 8px rgba(0,0,0,.35);
   background:linear-gradient(90deg,transparent 32%,rgba(0,0,0,.25) 32% 34%,transparent 34% 66%,rgba(0,0,0,.25) 66% 68%,transparent 68%),
@@ -52,7 +52,7 @@
 .pts small{display:block;font-size:calc(var(--m)*var(--f)*2.4);line-height:1.6;font-weight:600;letter-spacing:calc(var(--u)*.35);text-transform:uppercase;opacity:.88}
 .pts span{display:block;font-size:calc(var(--m)*var(--f)*6*var(--k,1));font-weight:700;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
 /* Huy hiệu hạng thành viên (Bạc / Vàng / Kim cương): nằm ngay sau chữ "Thẻ thành viên" trong .hd; màu nền + chữ đặt inline theo hạng (js/constants.js) */
-/* Cao 4.4, chừa riêng 0.6 ở đáy (line-height = 4.4 - 0.6) để dấu dưới chân chữ (Ạ, Ậ...) và dấu trên đầu (À, Ư...) đều không chạm viền; js/export.js bù đúng độ lệch này */
-.tier{flex:none;height:calc(var(--u)*4.4);padding:0 calc(var(--u)*1.8) calc(var(--u)*.6);border-radius:calc(var(--u)*2.2);line-height:calc(var(--u)*3.8);font-size:calc(var(--f)*2);font-weight:700;letter-spacing:calc(var(--u)*.3);text-transform:uppercase;white-space:nowrap;box-shadow:0 calc(var(--u)*.2) calc(var(--u)*.8) rgba(0,0,0,.35),0 0 0 calc(var(--u)*.12) rgba(255,255,255,.45) inset}
+/* Cao 4.0, chừa thêm 0.2 ở đáy (line-height = 4.0 - 0.2) để dấu dưới chân chữ (Ạ, Ậ...) không chạm viền; js/export.js bù đúng độ lệch này. Muốn đáy rộng hơn: tăng .2 và giảm 3.8 tương ứng (tổng = 4) */
+.tier{flex:none;height:calc(var(--u)*4);padding:0 calc(var(--u)*1.8) calc(var(--u)*.2);border-radius:calc(var(--u)*2);line-height:calc(var(--u)*3.8);font-size:calc(var(--f)*2);font-weight:700;letter-spacing:calc(var(--u)*.3);text-transform:uppercase;white-space:nowrap;box-shadow:0 calc(var(--u)*.2) calc(var(--u)*.8) rgba(0,0,0,.35),0 0 0 calc(var(--u)*.12) rgba(255,255,255,.45) inset}
 .qr{right:calc(var(--u)*6.4);bottom:calc(var(--u)*6.4);width:calc(var(--u)*16);height:calc(var(--u)*16);padding:calc(var(--u)*1.3);background:#fff;border-radius:calc(var(--u)*2);box-shadow:0 8px 20px -8px rgba(0,0,0,.6)}
 .qr svg{display:block;width:100%;height:100%}.qr path{fill:#000}
