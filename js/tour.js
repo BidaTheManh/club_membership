@@ -8,10 +8,12 @@ const STEPS = [
   { sel: '#dl', t: 'Tải ảnh thẻ', d: 'Bấm vào đây để tải thẻ về máy dưới dạng ảnh, tiện lưu lại hoặc gửi cho người khác.' },
   { sel: '#hist', t: 'Lịch sử điểm', d: 'Xem các lần tích điểm, đổi điểm và tổng thời gian chơi của bạn.' },
   { sel: '#design > summary', t: 'Chỉnh sửa và thiết kế thẻ', d: 'Bấm vào đây để đổi danh xưng, tên trên thẻ, ảnh thẻ, mẫu thẻ, font chữ và cỡ chữ. Chỉnh xong nhớ bấm "Lưu thay đổi".' },
-  { sel: '#account > summary', t: 'Tài khoản & bảo mật', d: 'Đổi tên đăng nhập, số điện thoại hoặc mật khẩu tại đây. Khi đổi các mục này bạn cần nhập mật khẩu hiện tại để xác nhận.' }
+  { sel: '#account > summary', t: 'Tài khoản & bảo mật', d: 'Đổi tên đăng nhập, số điện thoại hoặc mật khẩu tại đây. Khi đổi các mục này bạn cần nhập mật khẩu hiện tại để xác nhận.' },
+  { sel: '#save', t: 'Nhớ lưu thay đổi', d: 'Sau khi chỉnh sửa bất cứ thông tin nào (tên, ảnh, mẫu thẻ, font chữ, tài khoản...), nhớ bấm "Lưu thay đổi" nhé, nếu không các chỉnh sửa sẽ không được giữ lại.' }
 ];
 
 let stopCurrent = null;
+const resetCards = () => document.querySelectorAll('.card').forEach(c => { c.scrollTop = 0; c.scrollLeft = 0; }); // đưa nội dung thẻ về đúng vị trí nếu lỡ bị cuộn
 
 export function startTour() {
   if (stopCurrent) stopCurrent();
@@ -47,11 +49,14 @@ export function startTour() {
     pop.querySelector('h3').textContent = s.t;
     pop.querySelector('.tour-d').textContent = s.d;
     next.textContent = i === list.length - 1 ? 'Đã hiểu' : 'Tiếp';
-    document.querySelector(s.sel).scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
+    resetCards();
+    // Phần tử nằm TRONG thẻ (QR, điểm...) thì cuộn tới cả tấm thẻ: .card có overflow ẩn nhưng vẫn bị scrollIntoView cuộn bên trong, làm nội dung thẻ trượt lên và trống phần dưới
+    const el = document.querySelector(s.sel);
+    (el.closest('.card') || el).scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
     next.focus({ preventScroll: true });
   }
   function stop() {
-    cancelAnimationFrame(raf); root.remove(); stopCurrent = null;
+    cancelAnimationFrame(raf); root.remove(); stopCurrent = null; resetCards();
     document.removeEventListener('keydown', onKey, true); document.removeEventListener('focusin', onFocus, true);
     scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   }

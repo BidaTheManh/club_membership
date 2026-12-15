@@ -5,7 +5,7 @@
 .stage{perspective:900px;margin:10px 0 4px;container-type:inline-size}
 .tilt{transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.9,.3,1);will-change:transform}
 .card{font-family:var(--bf);--hf:'Be Vietnam Pro',sans-serif;--bf:'Be Vietnam Pro',sans-serif;--c1:#08080c;--c2:#1a1710;--c3:#33290f;--fg:#f6e7c1;--ac:#e2bb5a;--nf:'Be Vietnam Pro',sans-serif;--m:1;--s:1;
-  position:relative;isolation:isolate;width:100%;aspect-ratio:1000/630;overflow:hidden;border-radius:4.8cqw;color:var(--fg);
+  position:relative;isolation:isolate;width:100%;aspect-ratio:1000/630;overflow:hidden;overflow:clip;border-radius:4.8cqw;color:var(--fg);
   background:linear-gradient(135deg,var(--c1) 0%,var(--c2) 55%,var(--c3) 100%);
   box-shadow:var(--card-shadow),0 0 0 1px rgba(255,255,255,.14) inset,0 1px 0 rgba(255,255,255,.35) inset}
 .card>*{position:absolute}
