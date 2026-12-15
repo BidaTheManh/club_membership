@@ -9,8 +9,15 @@ export const playTimeHtml = m => {
   const txt = h ? h + ' giờ' + (r ? ' ' + r + ' phút' : '') : r + ' phút';
   return `<div class="play-total"><span>Tổng số giờ chơi</span><strong>${txt}</strong></div>`;
 };
+// Tiền (đơn vị k trong DB) -> đồng có dấu chấm ngăn cách: 230.37 -> "230.370đ"
+const vnd = n => Math.round(n * 1000).toLocaleString('vi-VN') + 'đ';
+// Bill có cả giờ thường lẫn giờ ưu đãi với % tích điểm khác nhau
+const isSplitEarn = h => h.type === 'earn' && h.normalMoney > 0 && h.specialMoney > 0
+  && h.normalRate != null && h.specialRate != null && h.normalRate !== h.specialRate;
 const histInfo = h => {
   const t = h.tableAmountOriginal;
+  if (isSplitEarn(h) && t != null)
+    return `Tích điểm từ bill ${k(t)} tiền bàn (giờ thường ${vnd(h.normalMoney)} x ${h.normalRate}% + giờ ưu đãi ${vnd(h.specialMoney)} x ${h.specialRate}%)`;
   if (h.type === 'earn' && h.earnRate != null && t != null)
     return `Tích điểm ${h.earnRate}% từ bill ${k(t)} tiền bàn`;
   if (h.type === 'redeem' && t != null) {
