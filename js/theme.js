@@ -1,8 +1,8 @@
-// Chọn giao diện Sáng / Tối: nút chuyển luôn hiện ở đầu trang, có chú thích cho người mới vào lần đầu.
+// Chọn giao diện Sáng / Tối: nút chuyển luôn hiện ở đầu trang.
 // Lựa chọn được nhớ trên thiết bị (localStorage). Muốn mặc định theo cài đặt máy: đổi DEFAULT_THEME thành 'system'.
 import { $, app } from './utils.js';
 
-const KEY = 'ttv_theme', HINT = 'ttv_theme_hint';
+const KEY = 'ttv_theme';
 const DEFAULT_THEME = 'dark'; // 'dark' | 'light' | 'system'
 const COLORS = { dark: '#07070d', light: '#f6f1e7' }; // màu thanh trình duyệt trên điện thoại
 const root = document.documentElement;
@@ -45,17 +45,7 @@ export function initTheme() {
   app.before(bar);
   const seg = $('.seg', bar);
 
-  let hint = null;
-  const dismissHint = () => { if (!hint) return; set(HINT, '1'); hint.remove(); hint = null; seg.classList.remove('pulse'); };
-  if (!get(KEY) && !get(HINT)) { // chỉ hiện cho người dùng lần đầu
-    hint = document.createElement('div'); hint.className = 'tb-hint'; hint.setAttribute('role', 'note');
-    hint.innerHTML = `<b>Chọn giao diện bạn thích:</b> <b>Sáng</b> dễ nhìn khi ở ngoài trời, <b>Tối</b> dịu mắt vào buổi tối.
-      Bạn có thể đổi lại bất cứ lúc nào bằng nút này, web sẽ nhớ lựa chọn của bạn. <button type="button" class="tb-ok">Đã hiểu</button>`;
-    bar.appendChild(hint); seg.classList.add('pulse');
-    $('.tb-ok', hint).onclick = dismissHint;
-  }
-
-  const choose = t => { set(KEY, t); paint(t, true); dismissHint(); };
+  const choose = t => { set(KEY, t); paint(t, true); };
   seg.querySelectorAll('button').forEach(b => { b.onclick = () => choose(b.dataset.set); });
   seg.addEventListener('keydown', e => { // phím mũi tên đổi giao diện (hỗ trợ bàn phím)
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)) return;

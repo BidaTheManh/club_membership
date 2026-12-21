@@ -1,4 +1,4 @@
-/* ===== Nút chọn giao diện Sáng / Tối + chú thích cho người dùng lần đầu ===== */
+/* ===== Nút chọn giao diện Sáng / Tối ===== */
 .themebar{position:relative;z-index:5;max-width:460px;margin:0 auto;padding:16px 18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .tb-label{font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);font-weight:600}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:99px;background:var(--glass);border:1px solid var(--line);
@@ -10,11 +10,4 @@
 .seg-thumb{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:99px;
   background:linear-gradient(135deg,#f7d98a,#f2c66d 50%,#e0a93f);box-shadow:var(--btn-glow);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
 .seg[data-active=dark] .seg-thumb{transform:translateX(100%)}
-.seg.pulse{animation:ringPulse 1.8s ease-out infinite}
 
-/* Chú thích hiện một lần cho người mới */
-.tb-hint{position:relative;flex-basis:100%;margin:8px 0 0;padding:13px 15px;border-radius:16px;background:var(--dialog-bg);border:1px solid var(--focus-border);
-  color:var(--ink);font-size:.86rem;line-height:1.5;box-shadow:var(--panel-shadow);animation:pop .45s both}
-.tb-hint::before{content:"";position:absolute;top:-7px;right:52px;width:12px;height:12px;rotate:45deg;background:var(--dialog-bg);border-left:1px solid var(--focus-border);border-top:1px solid var(--focus-border)}
-.tb-hint b{color:var(--gold-ink2)}
-.tb-ok{display:inline-block;margin-left:6px;padding:5px 14px;border:0;border-radius:99px;background:linear-gradient(135deg,#f7d98a,#f2c66d 50%,#e0a93f);color:#1a1204;font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}

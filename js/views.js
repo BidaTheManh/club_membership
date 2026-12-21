@@ -78,14 +78,14 @@ export function editor() {
     <button type="button" class="btn ghost" id="hist">Lịch sử điểm</button>
     <button type="button" class="btn ghost wide" id="ben">Xem ưu đãi ${bt.l.toLowerCase()}</button>
   </div>
+  <div class="box" id="avatarBox"><h2>Sửa ảnh đại diện</h2><div class="row">
+    <label class="btn ghost sm" style="margin:0">Chọn ảnh<input type="file" id="pick" accept="image/*" hidden></label>
+    <label class="btn ghost sm" style="margin:0">Chụp selfie<input type="file" id="cam" accept="image/*" capture="user" hidden></label></div></div>
   <details class="fold" id="design"><summary>Chỉnh sửa và thiết kế thẻ</summary>
   <div class="box"><h2>Danh xưng</h2><div class="radios">
     <label><input type="radio" name="pf" value="Mr." ${u.namePrefix !== 'Ms.' ? 'checked' : ''}>Mr.</label>
     <label><input type="radio" name="pf" value="Ms." ${u.namePrefix === 'Ms.' ? 'checked' : ''}>Ms.</label></div></div>
   <div class="box"><h2>Tên trên thẻ</h2>${field('dn', '', '', `value="${esc(u.displayName)}" maxlength="40" autocomplete="name"`)}</div>
-  <div class="box"><h2>Ảnh thẻ</h2><div class="row">
-    <label class="btn ghost sm" style="margin:0">Chọn ảnh<input type="file" id="pick" accept="image/*" hidden></label>
-    <label class="btn ghost sm" style="margin:0">Chụp selfie<input type="file" id="cam" accept="image/*" capture="user" hidden></label></div></div>
   <div class="box"><h2>Mẫu thẻ</h2><div class="tpls">${TPLS.map(t =>
     `<button type="button" class="tpl" data-t="${t.id}" style="background:${t.bg}" aria-label="Mẫu ${t.id}" aria-pressed="${t.id === draft.card_template_id}"></button>`).join('')}</div></div>
   <div class="box"><h2>Font chữ</h2><div class="opts">${FONTS.map(f =>
@@ -200,7 +200,7 @@ export function editor() {
     if (newAvatar) { try { const a = await api('uploadAvatar', { image: newAvatar }); d.user.avatar_url = a.avatar_url; newAvatar = null; } catch (e) { upErr = e.message; } }
     setSession(d); editor();
     const m = $('#msg');
-    const bad = nameErr || (upErr ? 'Đã lưu các thay đổi khác, nhưng chưa lưu được ảnh thẻ (' + upErr + '). Bạn thử chọn ảnh và lưu lại nhé.' : '');
+    const bad = nameErr || (upErr ? 'Đã lưu các thay đổi khác, nhưng chưa lưu được ảnh đại diện (' + upErr + '). Bạn thử chọn ảnh và lưu lại nhé.' : '');
     if (bad) { m.className = 'msg'; m.textContent = bad; }
     else { m.className = 'msg ok'; m.textContent = 'Đã lưu thay đổi'; fade(m, clearMsg(m)); }
     if (quick) { const h = $('#saveHint'); h.hidden = false; h.classList.add('done'); h.textContent = (bad ? '⚠ ' : '✓ ') + m.textContent; if (!bad) fade(h, () => { h.hidden = true; }); } // báo kết quả ngay tại ghi chú, vài giây sau tự ẩn

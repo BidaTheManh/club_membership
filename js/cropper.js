@@ -1,4 +1,4 @@
-// Hộp căn chỉnh ảnh thẻ: kéo để di chuyển, thanh trượt / hai ngón tay / lăn chuột để phóng to - thu nhỏ.
+// Hộp căn chỉnh ảnh đại diện: kéo để di chuyển, thanh trượt / hai ngón tay / lăn chuột để phóng to - thu nhỏ.
 // Trả về ảnh JPEG vuông (data URL) hoặc null nếu người dùng bấm Hủy.
 import { loadBitmap, encodeSquare } from './avatar.js';
 
@@ -6,7 +6,7 @@ export async function cropAvatar(file) {
   const bmp = await loadBitmap(file);
   return new Promise(resolve => {
     const dlg = document.createElement('dialog'); dlg.className = 'crop';
-    dlg.innerHTML = `<h2>Căn chỉnh ảnh thẻ</h2>
+    dlg.innerHTML = `<h2>Căn chỉnh ảnh đại diện</h2>
       <div class="dlg-scroll">
         <p class="crop-tip"><b>Kéo ảnh</b> để di chuyển. Dùng <b>thanh trượt</b> hoặc <b>hai ngón tay</b> để phóng to, thu nhỏ. Phần nằm trong vòng tròn sẽ hiện trên thẻ.</p>
         <div class="crop-stage"><canvas aria-label="Vùng căn chỉnh ảnh"></canvas></div>
