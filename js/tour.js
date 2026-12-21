@@ -9,10 +9,10 @@ const STEPS = [
   { sel: '#dl', t: 'Tải ảnh thẻ', d: 'Bấm vào đây để tải thẻ về máy dưới dạng ảnh, tiện lưu lại hoặc gửi cho người khác.' },
   { sel: '#hist', t: 'Lịch sử điểm', d: 'Xem các lần tích điểm, đổi điểm và tổng thời gian chơi của bạn.' },
   { sel: '#ben', t: 'Xem ưu đãi', d: 'Xem % tích điểm theo hạng thẻ của bạn: giờ thường, giờ ưu đãi, ngày ưu đãi và các khung giờ ưu đãi trong ngày.' },
-  { sel: '#avatarBox', t: 'Sửa ảnh đại diện', d: 'Chọn ảnh có sẵn trong máy hoặc chụp selfie để làm ảnh đại diện trên thẻ. Bạn có thể kéo và phóng to để căn chỉnh ảnh cho vừa ý.' },
+  { sel: '#avatarBox', t: 'Sửa ảnh đại diện', d: 'Chọn ảnh có sẵn trong máy hoặc chụp selfie để làm ảnh đại diện trên thẻ. Bạn có thể kéo và phóng to để căn chỉnh ảnh cho vừa ý. Bấm "Dùng ảnh này" là ảnh được lưu luôn, không cần bấm nút lưu.' },
   { sel: '#design > summary', open: '#design', t: 'Chỉnh sửa và thiết kế thẻ', d: 'Ở mục này bạn đổi được danh xưng, tên trên thẻ, mẫu thẻ, font chữ và cỡ chữ. Bấm vào tiêu đề để mở hoặc đóng. Chỉnh xong nhớ bấm "Lưu thay đổi".' },
   { sel: '#account > summary', open: '#account', t: 'Tài khoản & bảo mật', d: 'Đổi tên đăng nhập, số điện thoại hoặc mật khẩu tại đây. Khi đổi các mục này bạn cần nhập mật khẩu hiện tại để xác nhận.' },
-  { sel: '#save', t: 'Nhớ lưu thay đổi', d: 'Sau khi chỉnh sửa bất cứ thông tin nào (tên, ảnh đại diện, mẫu thẻ, font chữ, tài khoản...), nhớ bấm "Lưu thay đổi" nhé, nếu không các chỉnh sửa sẽ không được giữ lại.' }
+  { sel: '#save', t: 'Nhớ lưu thay đổi', d: 'Sau khi chỉnh sửa bất cứ thông tin nào (tên, mẫu thẻ, font chữ, tài khoản...), nhớ bấm "Lưu thay đổi" nhé, nếu không các chỉnh sửa sẽ không được giữ lại.' }
 ];
 
 let stopCurrent = null;

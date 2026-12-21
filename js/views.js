@@ -105,8 +105,9 @@ export function editor() {
   <dialog id="dlg"></dialog>`;
   const paint = () => { $('#tilt').innerHTML = cardHtml(view()); };
   const hint = $('#saveHint'), hintHtml = hint.innerHTML;
+  let dirty = false; // còn thay đổi (tên, mẫu thẻ...) chưa lưu
   const redraw = () => { // mỗi lần đổi thiết kế/tên -> hiện lại ghi chú nhắc bấm Lưu
-    paint();
+    dirty = true; paint();
     if (hint.classList.contains('done')) { hint.classList.remove('done'); hint.innerHTML = hintHtml; }
     hint.hidden = false;
   };
@@ -132,9 +133,26 @@ export function editor() {
     app.querySelectorAll(sel).forEach(x => x.setAttribute('aria-pressed', x === b));
   });
   pick('.tpl', 't', 'card_template_id', Number); pick('.fbtn', 'f', 'card_font', String); pick('.sbtn', 's', 'card_font_size', Number);
+  // Chọn ảnh + căn chỉnh xong là lưu luôn ảnh đại diện (không cần bấm "Lưu thay đổi"); các mục khác đang sửa dở vẫn giữ nguyên để người dùng tự lưu
+  let avatarSeq = 0;
+  const saveAvatar = async d => {
+    const n = ++avatarSeq;
+    hint.classList.add('done'); hint.textContent = 'Đang lưu ảnh đại diện…'; hint.hidden = false;
+    try {
+      const a = await api('uploadAvatar', { image: d });
+      if (n !== avatarSeq) return; // đã chọn ảnh khác trong lúc chờ: bỏ qua kết quả cũ
+      u.avatar_url = a.avatar_url; draft.avatar_url = a.avatar_url; if (newAvatar === d) newAvatar = null;
+      paint();
+      hint.textContent = '✓ Đã lưu ảnh đại diện';
+      fade(hint, () => { if (dirty) { hint.classList.remove('done'); hint.innerHTML = hintHtml; } else hint.hidden = true; }, 2500);
+    } catch (e) { // lỗi: giữ ảnh để bấm "Lưu thay đổi" thử lại
+      if (n !== avatarSeq) return;
+      hint.classList.remove('done'); hint.innerHTML = hintHtml; $('#hintMsg').textContent = 'Chưa lưu được ảnh đại diện (' + e.message + '). Bấm "Lưu thay đổi" để thử lại.';
+    }
+  };
   [$('#pick'), $('#cam')].forEach(i => i.onchange = async () => {
     const f = i.files[0]; if (!f) return;
-    try { const d = await cropAvatar(f); if (d) { newAvatar = d; draft.avatar_url = d; redraw(); } } // mở hộp căn chỉnh ảnh trước khi dùng
+    try { const d = await cropAvatar(f); if (d) { newAvatar = d; draft.avatar_url = d; paint(); saveAvatar(d); } } // mở hộp căn chỉnh ảnh trước khi dùng
     catch (e) { $('#msg').textContent = 'Không đọc được ảnh này'; }
     i.value = ''; // cho phép chọn lại đúng ảnh đó lần nữa
   });
